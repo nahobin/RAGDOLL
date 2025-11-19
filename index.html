@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FiveM Server</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0e0e0e;
+            color: #e5e5e5;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* 상단 네비게이션 */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: #161616;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            margin: 0 25px;
+            font-size: 17px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: .2s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #272727;
+        }
+
+        /* 콘텐츠 */
+        .content {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fade .3s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: #171717;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #222;
+        }
+
+        .date {
+            opacity: 0.7;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- 상단 메뉴 -->
+    <div class="navbar">
+        <div class="nav-item active" onclick="showSection('notice')">공지사항</div>
+        <div class="nav-item" onclick="showSection('patch')">패치노트</div>
+        <div class="nav-item" onclick="showSection('about')">서버 설명</div>
+    </div>
+
+    <div class="content">
+
+        <!-- 공지사항 -->
+        <div id="notice" class="section" style="display:block;">
+            <div class="title">공지사항</div>
+
+            <div class="card">
+                <div class="date">2025-11-18</div>
+                서버 점검이 오늘 오후 9시에 진행될 예정입니다.
+            </div>
+
+            <div class="card">
+                <div class="date">2025-11-10</div>
+                신규 유저 지원 이벤트가 시작되었습니다.
+            </div>
+        </div>
+
+        <!-- 패치노트 -->
+        <div id="patch" class="section">
+            <div class="title">패치노트</div>
+
+            <div class="card">
+                <div class="date">v1.3 업데이트</div>
+                - 신규 차량 3종 추가<br>
+                - 경제 밸런스 조정<br>
+                - 서버 최적화 개선
+            </div>
+
+            <div class="card">
+                <div class="date">v1.2 업데이트</div>
+                - 신규 직업 '정비사' 추가<br>
+                - UI 편의성 개선
+            </div>
+        </div>
+
+        <!-- 서버 설명 -->
+        <div id="about" class="section">
+            <div class="title">서버 설명</div>
+
+            <div class="card">
+                우리 파이브엠 서버는 RP 친화적인 환경을 지향하며  
+                다양한 직업, 경제 시스템, 커뮤니티 중심 콘텐츠를 제공합니다.<br><br>
+                ✦ 자유도 높은 역할플레이<br>
+                ✦ 공정한 운영 시스템<br>
+                ✦ 탄탄한 경제 + 다양한 직업군<br>
+                ✦ 초보자 친화 서버 운영
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(id) {
+            // 모든 섹션 숨기기
+            document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+
+            // 해당 섹션 표시
+            document.getElementById(id).style.display = 'block';
+
+            // 메뉴 active 변경
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
